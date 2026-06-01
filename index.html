@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OfficeTrackerWasm</title>
     <base href="/OfficeTimeTracker/" />
-    <link href="_framework/dotnet.fum7k3kttq.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-Z2/VYWNKrCNZ/PqUh0aUQ2LgdShz8dgq+2VC0Ml7ECY=" />
+    <link href="_framework/dotnet.s450i0jr2o.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-/FsOrGE3QFh3OG7o19tLG9Dw0xqeD/bLTGtQj/SAX9c=" />
     <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="css/app.css" />
     <link rel="icon" type="image/png" href="favicon.png" />
@@ -14,20 +14,20 @@
     <script type="importmap">{
   "imports": {
     "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.958z1vx7fr.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.fum7k3kttq.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.rjbmzc4jpg.js",
-    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.r2kbxkuujc.js"
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.r2kbxkuujc.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.s450i0jr2o.js"
   },
   "scopes": {},
   "integrity": {
     "./_framework/blazor.webassembly.958z1vx7fr.js": "sha256-A59Tr9HqEhHMu8kU7kruLI9ayw5MRS6Lvc6z7jCbghk=",
     "./_framework/blazor.webassembly.js": "sha256-A59Tr9HqEhHMu8kU7kruLI9ayw5MRS6Lvc6z7jCbghk=",
-    "./_framework/dotnet.fum7k3kttq.js": "sha256-Z2/VYWNKrCNZ/PqUh0aUQ2LgdShz8dgq+2VC0Ml7ECY=",
-    "./_framework/dotnet.js": "sha256-Z2/VYWNKrCNZ/PqUh0aUQ2LgdShz8dgq+2VC0Ml7ECY=",
+    "./_framework/dotnet.js": "sha256-/FsOrGE3QFh3OG7o19tLG9Dw0xqeD/bLTGtQj/SAX9c=",
     "./_framework/dotnet.native.js": "sha256-95bE510j3EADMNW2OKa/DMBhu8N632dl5HGeBfXNEf4=",
     "./_framework/dotnet.native.rjbmzc4jpg.js": "sha256-95bE510j3EADMNW2OKa/DMBhu8N632dl5HGeBfXNEf4=",
     "./_framework/dotnet.runtime.js": "sha256-YyudibIWETMKrLb+nAZdJ+xDY7HY6BWf6s32UAdcvCU=",
-    "./_framework/dotnet.runtime.r2kbxkuujc.js": "sha256-YyudibIWETMKrLb+nAZdJ+xDY7HY6BWf6s32UAdcvCU="
+    "./_framework/dotnet.runtime.r2kbxkuujc.js": "sha256-YyudibIWETMKrLb+nAZdJ+xDY7HY6BWf6s32UAdcvCU=",
+    "./_framework/dotnet.s450i0jr2o.js": "sha256-/FsOrGE3QFh3OG7o19tLG9Dw0xqeD/bLTGtQj/SAX9c="
   }
 }</script>
 </head>
@@ -47,6 +47,12 @@
         <span class="dismiss">🗙</span>
     </div>
     <script src="_framework/blazor.webassembly.958z1vx7fr.js"></script>
+    <script>
+        window.localStorageHelper = {
+            get: (key) => localStorage.getItem(key),
+            set: (key, value) => localStorage.setItem(key, value)
+        };
+    </script>
 </body>
 
 </html>
