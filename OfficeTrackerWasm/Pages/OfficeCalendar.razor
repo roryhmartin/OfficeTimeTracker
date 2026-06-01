@@ -1,3 +1,5 @@
+@inject IJSRuntime JS
+
 <div>
     <button @onclick="PreviousMonth">&#8249;</button>
     <h3>@CurrentDate.ToString("MMMM yyyy")</h3>
@@ -45,7 +47,7 @@
         var d = day;
         <div class="day-cell @GetSelection(d)">
             <div>@d.ToString("ddd dd")</div>
-            <select value="@GetSelection(d)" @onchange="e => OnSelectionChanged(d, e.Value?.ToString())">
+            <select value="@GetSelection(d)" @onchange="async e => await OnSelectionChanged(d, e.Value?.ToString() ?? string.Empty)">
                 <option value="home">Home</option>
                 <option value="office">Office</option>
                 <option value="leave">Leave</option>
@@ -64,6 +66,29 @@
 
     private double RequiredDaysInOffice { get; set; } = 0.4;
     
+    private async Task SaveSelections()
+    {
+        var stringDict = Selections.ToDictionary(k => k.Key.ToString(), k => k.Value);
+        var json = System.Text.Json.JsonSerializer.Serialize(stringDict);
+        await JS.InvokeVoidAsync("localStorageHelper.set", "selections", json);
+    }
+
+    private async Task LoadSelections()
+    {
+        var json = await JS.InvokeAsync<string>("localStorageHelper.get", "selections");
+        if (!string.IsNullOrEmpty(json))
+        {
+            var stringDict = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(json) ?? new();
+            Selections = stringDict.ToDictionary(k => DateOnly.Parse(k.Key), k => k.Value);
+            StateHasChanged();
+        }
+    }
+    
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await LoadSelections();
+    }
     
     private int OfficeDays => WorkingDays.Count(d => GetSelection(d) == "office");
     private int LeaveDays => WorkingDays.Count(d => GetSelection(d) == "leave");
@@ -101,7 +126,11 @@
 
     private string GetSelection(DateOnly day) => Selections.TryGetValue(day, out var val) ? val : "home";
 
-    private void OnSelectionChanged(DateOnly day, string value) => Selections[day] = value;
+    private async Task OnSelectionChanged(DateOnly day, string value)
+    {
+        Selections[day] = value;
+        await SaveSelections();
+    }
 
     private double Percentage => NonLeaveDays > 0 
         ? (double)OfficeDays / NonLeaveDays * 100 

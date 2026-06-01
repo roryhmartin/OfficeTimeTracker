@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "OfficeTrackerWasm",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-BU2paEemhQyEu6DISaiqbcC3VFltvCHdijhqpYdOlwg=",
+    "hash": "sha256-pH/hpOiySyHi7jhK8KzFy7oZN57sTzWBXo0YuykzfJk=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.rjbmzc4jpg.js"
@@ -1242,16 +1242,16 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "OfficeTrackerWasm.wasm",
-        "name": "OfficeTrackerWasm.c6pnp6uz5l.wasm",
-        "hash": "sha256-NBDBMjKk44xullCpkl6xUqGZ9wPEIFYJnkQmc4uIe/g=",
+        "name": "OfficeTrackerWasm.orax1hgwrs.wasm",
+        "hash": "sha256-xDlqnfYuLgRg58PDFHi7mFRzAQRnjgP8ve0lrpkOS8c=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "OfficeTrackerWasm.pdb",
-        "name": "OfficeTrackerWasm.xf3db3ic2g.pdb",
-        "hash": "sha256-U7YQYfmqYr65Pxs09d/0clOIYplr7cxcf+gCubSgN1I=",
+        "name": "OfficeTrackerWasm.hsc6s1j6km.pdb",
+        "hash": "sha256-QXYMzTNTVJ4VvXdQoAObHVW0pYW/fWespM/mESZv0aE=",
         "cache": "force-cache"
       }
     ],

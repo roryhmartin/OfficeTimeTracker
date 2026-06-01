@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OfficeTrackerWasm")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+038b5d695c25412baa0b84739beef1fad63f0f5d")]
 [assembly: System.Reflection.AssemblyProductAttribute("OfficeTrackerWasm")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OfficeTrackerWasm")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
