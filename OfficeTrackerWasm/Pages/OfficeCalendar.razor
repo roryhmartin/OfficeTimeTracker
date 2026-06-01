@@ -1,0 +1,120 @@
+<div>
+    <button @onclick="PreviousMonth">&#8249;</button>
+    <h3>@CurrentDate.ToString("MMMM yyyy")</h3>
+    <button @onclick="NextMonth">&#8250;</button>
+</div>
+
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-label">Office days</div>
+        <div class="stat-value">@OfficeDays</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Working days</div>
+        <div class="stat-value">@NonLeaveDays</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Still needed</div>
+        <div class="stat-value">@DaysStillNeeded</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Office %</div>
+        <input type="number" min="0" max="100"
+               value="@(RequiredDaysInOffice * 100)"
+               @onchange="OnTargetChanged" />
+        <div class="stat-value">@Percentage.ToString("F1")%</div>
+    </div>
+    
+  
+</div>
+
+<div class="cal-grid">
+    <div class="day-header">Mon</div>
+    <div class="day-header">Tue</div>
+    <div class="day-header">Wed</div>
+    <div class="day-header">Thu</div>
+    <div class="day-header">Fri</div>
+    
+    @for (int i = 0; i < StartOffset; i++)
+    {
+        <div class="day-cell empty"></div>
+    }
+    
+    @foreach (DateOnly day in WorkingDays)
+    {
+        var d = day;
+        <div class="day-cell @GetSelection(d)">
+            <div>@d.ToString("ddd dd")</div>
+            <select value="@GetSelection(d)" @onchange="e => OnSelectionChanged(d, e.Value?.ToString())">
+                <option value="home">Home</option>
+                <option value="office">Office</option>
+                <option value="leave">Leave</option>
+            </select>
+        </div>
+    }
+    
+</div>
+
+@code {
+    private DateOnly CurrentDate { get; set; } = DateOnly.FromDateTime(DateTime.Today).AddDays(1 - DateTime.Today.Day);
+    private void PreviousMonth() => CurrentDate = CurrentDate.AddMonths(-1);
+    private void NextMonth() => CurrentDate = CurrentDate.AddMonths(1);
+
+    private Dictionary<DateOnly, string> Selections { get; set; } = new();
+
+    private double RequiredDaysInOffice { get; set; } = 0.4;
+    
+    
+    private int OfficeDays => WorkingDays.Count(d => GetSelection(d) == "office");
+    private int LeaveDays => WorkingDays.Count(d => GetSelection(d) == "leave");
+    private int NonLeaveDays => WorkingDays.Count - LeaveDays;
+    
+
+    private List<DateOnly> WorkingDays => GetWorkingDays(CurrentDate.Year, CurrentDate.Month);
+
+    private static List<DateOnly> GetWorkingDays(int year, int month)
+    {
+        List<DateOnly> days = new List<DateOnly>();
+        int daysInMonth = DateTime.DaysInMonth(year, month);
+
+        for (int day = 1; day <= daysInMonth; day++)
+        {
+            DateOnly date = new DateOnly(year, month, day);
+            if (date.DayOfWeek != DayOfWeek.Saturday && date.DayOfWeek != DayOfWeek.Sunday)
+            {
+                days.Add(date);
+            }
+        }
+
+        return days;
+    }
+
+    private int StartOffset
+    {
+        get
+        {
+            DateOnly firstday = new DateOnly(CurrentDate.Year, CurrentDate.Month, 1);
+            int daysOfTheWeek = (int)firstday.DayOfWeek;
+            return daysOfTheWeek == 0 ? 6 : daysOfTheWeek - 1;
+        }
+    }
+
+    private string GetSelection(DateOnly day) => Selections.TryGetValue(day, out var val) ? val : "home";
+
+    private void OnSelectionChanged(DateOnly day, string value) => Selections[day] = value;
+
+    private double Percentage => NonLeaveDays > 0 
+        ? (double)OfficeDays / NonLeaveDays * 100 
+        : 0;
+
+    private int DaysStillNeeded => NonLeaveDays > 0
+        ? Math.Max(0, (int)Math.Ceiling(RequiredDaysInOffice * NonLeaveDays) - OfficeDays)
+        : 0;
+    
+    private void OnTargetChanged(ChangeEventArgs e)
+    {
+        if (double.TryParse(e.Value?.ToString(), out var val))
+            RequiredDaysInOffice = val / 100;
+    }
+
+}

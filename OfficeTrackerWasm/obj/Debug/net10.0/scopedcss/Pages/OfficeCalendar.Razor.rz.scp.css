@@ -1,0 +1,55 @@
+.stats-row[b-dy4jt8hokz] {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 1.25rem;
+}
+
+.stat-card[b-dy4jt8hokz] {
+    background: #f7f7f5;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.stat-label[b-dy4jt8hokz] {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.stat-value[b-dy4jt8hokz] {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.cal-grid[b-dy4jt8hokz] {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+.day-header[b-dy4jt8hokz] {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 0 8px;
+}
+
+.day-cell[b-dy4jt8hokz] {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.day-cell.empty[b-dy4jt8hokz] {
+    background: transparent;
+    border-color: transparent;
+}
+
+.day-cell.office[b-dy4jt8hokz] { border-left: 3px solid #1D9E75; background: #F0FBF7; }
+.day-cell.home[b-dy4jt8hokz]   { border-left: 3px solid #378ADD; background: #EEF6FD; }
+.day-cell.leave[b-dy4jt8hokz]  { border-left: 3px solid #BA7517; background: #FDF6EC; }
