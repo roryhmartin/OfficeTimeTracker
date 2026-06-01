@@ -84,3 +84,4 @@
 /Users/rorymartin/repos/OfficeTimeTracker/OfficeTimeTracker/obj/Debug/net10.0/scopedcss/Components/OfficeCalendar.Razor.rz.scp.css
 /Users/rorymartin/repos/OfficeTimeTracker/OfficeTimeTracker/obj/Debug/net10.0/compressed/r7lgzy7h18-{0}-vf0iu6h7ta-vf0iu6h7ta.gz
 /Users/rorymartin/repos/OfficeTimeTracker/OfficeTimeTracker/obj/Debug/net10.0/compressed/sjjrnc8386-{0}-vf0iu6h7ta-vf0iu6h7ta.gz
+/Users/rorymartin/repos/OfficeTimeTracker/OfficeTimeTracker/obj/Debug/net10.0/OfficeTimeTracker.sourcelink.json

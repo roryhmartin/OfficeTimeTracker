@@ -19,12 +19,13 @@
     </div>
     <div class="stat-card">
         <div class="stat-label">Office %</div>
+        <input type="number" min="0" max="100"
+               value="@(RequiredDaysInOffice * 100)"
+               @onchange="OnTargetChanged" />
         <div class="stat-value">@Percentage.ToString("F1")%</div>
     </div>
     
-    <input type="number" min="0" max="100"
-           value="@(RequiredDaysInOffice * 100)"
-           @onchange="OnTargetChanged" />
+  
 </div>
 
 <div class="cal-grid">
