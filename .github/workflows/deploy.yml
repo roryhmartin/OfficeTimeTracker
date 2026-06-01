@@ -17,7 +17,7 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Publish
-        run: dotnet publish -c Release -o publish
+        run: dotnet publish OfficeTrackerWasm/OfficeTrackerWasm.csproj -c Release -o publish
 
       - name: Fix base path
         run: sed -i 's/<base href="\/" \/>/<base href="\/OfficeTimeTracker\/" \/>/g' publish/wwwroot/index.html
